@@ -5,7 +5,7 @@ project:
   discord:      "Meechy"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Linear feedback shift register random number generator"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  clock_hz:     10000000  # 10 MHz: well inside the 50 MHz the GDS build meets timing at
 
   # How many tiles your design occupies? A single tile is about 167x108 uM.
   tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
@@ -32,24 +32,24 @@ pinout:
   ui[7]: "Wishbone data input bit 7"
 
   # Outputs
-  uo[0]: "Output bit to indicate whether or not the wishbone has stalled (o_wb_stall)"
-  uo[1]: "LFSR output bit (o_wb_data)"
-  uo[2]: "Output bit for the wishbone to acknowledge the successful end of writing part of the LFSR seed (o_wb_ack)"
-  uo[3]: "Not used in this design"
-  uo[4]: "Not used in this design"
-  uo[5]: "Not used in this design"
-  uo[6]: "Not used in this design"
-  uo[7]: "Not used in this design"
+  uo[0]: "Wishbone stall (o_wb_stall), always 0"
+  uo[1]: "LFSR output bit (o_wb_data), updated each clock during a read cycle"
+  uo[2]: "Wishbone ack (o_wb_ack), 1 the clock after stb is 1"
+  uo[3]: ""
+  uo[4]: ""
+  uo[5]: ""
+  uo[6]: ""
+  uo[7]: ""
 
   # Bidirectional pins
-  uio[0]: "Wishbone input bit to indicate that a valid bus cycle is in progress (i_wb_cyc, hardcoded as an input)"
-  uio[1]: "Wishbone chipselect input bit to indicate a valid seed data transfer cycle (i_wb_stb, hardcoded as an input)"
-  uio[2]: "Wishbone input bit to indicate a read or a write cycle read = 0, write = 1 (i_wb_we, hardcoded as an input)"
-  uio[3]: "Wishbone input address bit zero to select which eight bit byte of the seed to write (i_wb_addr[0])"
-  uio[4]: "Wishbone input address bit one to select which eight bit byte of the seed to write (i_wb_addr[1])"
-  uio[5]: "Wishbone input address bit two to select which eight bit byte of the seed to write (i_wb_addr[2])"
-  uio[6]: "Not used in this design"
-  uio[7]: "Not used in this design"
+  uio[0]: "Wishbone cycle input (i_wb_cyc)"
+  uio[1]: "Wishbone strobe input (i_wb_stb)"
+  uio[2]: "Wishbone write enable input (i_wb_we), 1 = write, 0 = read"
+  uio[3]: "Wishbone address bit 0 (i_wb_addr[0])"
+  uio[4]: "Wishbone address bit 1 (i_wb_addr[1])"
+  uio[5]: "Wishbone address bit 2 (i_wb_addr[2])"
+  uio[6]: ""
+  uio[7]: ""
 
 # Do not change!
 yaml_version: 6
