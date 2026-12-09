@@ -42,6 +42,10 @@ While `cyc` = 1, `stb` = 1 and `we` = 0, each rising edge of `clk` copies the LF
 
 `uo[2]` (ack) is 1 on the clock after any clock where `stb` is 1, for reads and writes. `uo[0]` (stall) is always 0.
 
+### Clock
+
+The design is built with a 20 ns (50 MHz) clock target, and the GDS build reports no setup or hold violations at the typical corner. `info.yaml` asks for 10 MHz to leave margin. Any slower clock works too, including stepping the clock by hand from the RP2040, which the on-chip test does.
+
 ### Reset
 
 `rst_n` only clears `ack`. It does not reset the seed, the control register or the LFSR, and they have no defined value at power-up. Write 1 to address 4 before anything else.
@@ -78,7 +82,7 @@ pip install -r test/requirements.txt
 cd test && make -B
 ```
 
-The test holds the LFSR in reset, writes a seed, loads it, runs it, and checks the first ten output bits. It writes `tb.vcd`, which you can open with `gtkwave tb.vcd tb.gtkw`. See [test/README.md](test/README.md) for gate-level simulation.
+There are two tests. `test_project` holds the LFSR in reset, writes a seed, loads it, runs it, and checks the first ten output bits. `test_lfsr_sequence` reads 300 bits from seed `0x87654321` and checks that each bit equals the XOR of the bits 2, 6, 7 and 32 places before it, then checks that a seed of 0 gives only zeros. It writes `tb.vcd`, which you can open with `gtkwave tb.vcd tb.gtkw`. See [test/README.md](test/README.md) for gate-level simulation.
 
 The [test workflow](.github/workflows/test.yaml) runs the same test on every push.
 

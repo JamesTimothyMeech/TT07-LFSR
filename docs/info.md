@@ -24,6 +24,10 @@ While `cyc` = 1, `stb` = 1 and `we` = 0, each rising edge of `clk` puts the LFSR
 
 uo[2] (ack) is 1 on the clock after any clock where `stb` is 1, for reads and writes. uo[0] (stall) is always 0. uo[7:3] are always 0. All uio pins are inputs.
 
+### Clock
+
+Use up to 10 MHz. The design was built for 50 MHz and meets timing there, so 10 MHz leaves margin. Slower is fine, including stepping the clock by hand.
+
 ### Reset
 
 `rst_n` only clears ack. The seed, the control register at address 4 and the LFSR are not reset and start undefined. Write 1 to address 4 first.

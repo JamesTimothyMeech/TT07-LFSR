@@ -136,7 +136,7 @@ async def test_project(dut):
     dut.uio_in[4].value = 1
     dut.uio_in[5].value = 0
 
-    # Set i_wb_data to 8'b01100100
+    # Set i_wb_data to 8'b00010101
     dut.ui_in.value = 21
     
     await ClockCycles(dut.clk, 1)
@@ -148,7 +148,7 @@ async def test_project(dut):
     # Set i_wb_we low
     dut.uio_in[2].value = 0
     
-    # Load seed into LFSR
+    # Write 2 to address 4: leave reset and load the seed into the LFSR
     
     await ClockCycles(dut.clk, 1)
 
@@ -161,7 +161,7 @@ async def test_project(dut):
     dut.uio_in[4].value = 0
     dut.uio_in[5].value = 1
 
-    # Set i_wb_data to 8'b01100100
+    # Set i_wb_data to 8'b00000010
     dut.ui_in.value = 2
     
     await ClockCycles(dut.clk, 1)
@@ -173,7 +173,7 @@ async def test_project(dut):
     # Set i_wb_we low
     dut.uio_in[2].value = 0
     
-    # Load seed into LFSR and exit reset state
+    # Write 0 to address 4: stop loading and let the LFSR run
     
     await ClockCycles(dut.clk, 1)
 
